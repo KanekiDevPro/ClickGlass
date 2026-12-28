@@ -1,5 +1,24 @@
 # ClickGlass v1.6.4 Stable
 
+## Download for Windows x64
+
+- [Portable ZIP](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Portable-Windows-x64.zip) — run without installing.
+- [Setup ZIP](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Setup-Windows-x64.zip) — install on your PC.
+- [SHA-256 for both packages](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/SHA256SUMS-packages.txt).
+
+هر دو بسته همان نسخهٔ ۱.۶.۴ هستند. بستهٔ Portable بدون نصب اجرا می‌شود و Setup برای نصب برنامه است.
+
+Each simplified ZIP contains one unchanged executable, a bilingual Start Here guide and the original license/source materials. The original full bundle and its SHA256SUMS.txt remain unchanged.
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\ClickGlass-v1.6.4-Portable-Windows-x64.zip
+gh attestation verify ClickGlass-v1.6.4-Portable-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-packages.yml --source-ref refs/heads/release/v1.6.4-packages --deny-self-hosted-runners
+```
+
+Use the Setup filename for that ZIP. The ZIPs are repackaged from the original attested release, not rebuilt executables.
+
+## Original full bundle
+
 First stable release for Windows x64, based on the same application source as 1.6.4 RC.1. The stable Windows ZIP is built on a GitHub-hosted runner, with cryptographically verifiable build provenance and SHA-256 hashes.
 
 - Single, double and held clicks, high-resolution scheduling, point selection, foreground-window restrictions, and F8 emergency stop.

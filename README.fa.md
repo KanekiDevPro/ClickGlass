@@ -1,7 +1,7 @@
 <p align="center"><img src="frontend/assets/logo.svg" width="88" alt="نشان کلیک‌گلس"></p>
 <h1 align="center">کلیک‌گلس</h1>
 <p align="center" dir="rtl">هر کلیک، به انتخاب تو.</p>
-<p align="center"><a href="https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4"><strong>دانلود برای ویندوز</strong></a> · <a href="README.md">English</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Portable-Windows-x64.zip"><strong>دانلود بدون نصب (Portable)</strong></a> · <a href="https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Setup-Windows-x64.zip"><strong>دانلود نصاب (Setup)</strong></a> · <a href="README.md">English</a> · <a href="LICENSE">MIT</a></p>
 
 کلیک‌گلس برای انجام کلیک‌های تکراری در ویندوز ساخته شده است. محل، سرعت و مدت اجرا را خودت تعیین می‌کنی و هر زمان بخواهی می‌توانی آن را متوقف کنی. برنامه رابط فارسی و انگلیسی دارد و موتور آن با Rust نوشته شده است.
 
@@ -33,17 +33,32 @@
 
 **پیش‌نیاز:** ویندوز ۱۰ یا ۱۱ نسخهٔ x64 و [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-۱. [فایل ZIP ویندوز x64](https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4) را دانلود و کامل استخراج کن. فایل `ClickGlass.exe` قابل اجراست؛ فایل نصاب هم در بسته قرار دارد.
+۱. یکی را انتخاب و کل ZIP را استخراج کن: [Portable](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Portable-Windows-x64.zip) برای اجرای مستقیم `ClickGlass.exe` بدون نصب؛ یا [Setup](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Setup-Windows-x64.zip) برای نصب با `ClickGlass-Setup.exe`. هر دو همان برنامهٔ نسخهٔ ۱.۶.۴ هستند.
 
-۲. هش ZIP را با SHA256SUMS.txt مقایسه کن. برای بررسی منشأ ساخت از دستور زیر استفاده کن. فایل‌ها هنوز امضای معتبر ویندوز ندارند؛ محافظت امنیتی ویندوز را غیرفعال نکن.
+۲. برای بررسی سلامت فایل، هش را با [SHA256SUMS-packages.txt](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/SHA256SUMS-packages.txt) مقایسه کن. فایل‌ها هنوز امضای معتبر ویندوز ندارند؛ محافظت امنیتی ویندوز را غیرفعال نکن.
 
 ۳. اول آزمایشگاه را امتحان کن؛ زمان‌بندی اجرا را بدون حرکت ماوس یا کلیک واقعی شبیه‌سازی می‌کند. سپس برای آزمایش واقعی، یک هدف مجاز و تعداد کمی کلیک انتخاب کن.
 
-برای بررسی منشأ فایل ZIP با [GitHub CLI](https://cli.github.com/) این دستور را اجرا کن:
+بررسی هش بدون نیاز به نصب GitHub CLI، در PowerShell (نام فایل را برای Setup تغییر بده):
 
 ```powershell
-gh attestation verify ClickGlass-v1.6.4-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-windows.yml --source-ref refs/heads/release/v1.6.4 --deny-self-hosted-runners
+Get-FileHash -Algorithm SHA256 .\ClickGlass-v1.6.4-Portable-Windows-x64.zip
 ```
+
+<details>
+<summary>بررسی منشأ ساخت با GitHub CLI</summary>
+
+برای بستهٔ Portable:
+
+```powershell
+gh attestation verify ClickGlass-v1.6.4-Portable-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-packages.yml --source-ref refs/heads/release/v1.6.4-packages --deny-self-hosted-runners
+```
+برای Setup نام ZIP را عوض کن.
+
+</details>
+
+[بستهٔ کامل قدیمی](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Windows-x64.zip) و [هش آن](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/SHA256SUMS.txt) بدون تغییر در دسترس‌اند.
+
 
 | میانبر | کارکرد |
 | :--- | :--- |

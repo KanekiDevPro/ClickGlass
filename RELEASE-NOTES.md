@@ -1,38 +1,49 @@
-# ClickGlass v1.6.4 Stable
+## Download ClickGlass 1.6.4
 
-## Download for Windows x64
+For Windows 10 and 11 (x64).
 
-- [Portable ZIP](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Portable-Windows-x64.zip) — run without installing.
-- [Setup ZIP](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Setup-Windows-x64.zip) — install on your PC.
-- [SHA-256 for both packages](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/SHA256SUMS-packages.txt).
+| Download | Choose this if... |
+| --- | --- |
+| **[Portable (3.59 MB)](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Portable-Windows-x64.zip)** | You want to run ClickGlass without installing it. |
+| **[Setup (2.83 MB)](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Setup-Windows-x64.zip)** | You prefer a regular Windows installation. |
 
-هر دو بسته همان نسخهٔ ۱.۶.۴ هستند. بستهٔ Portable بدون نصب اجرا می‌شود و Setup برای نصب برنامه است.
+Both contain the same ClickGlass 1.6.4 application.
 
-Each simplified ZIP contains one unchanged executable, a bilingual Start Here guide and the original license/source materials. The original full bundle and its SHA256SUMS.txt remain unchanged.
+### Getting started
+
+1. Download one ZIP and extract it completely.
+2. Open `ClickGlass.exe` for Portable or `ClickGlass-Setup.exe` for Setup.
+3. Follow the in-app guide. Try the Test Lab before starting real clicks.
+
+**Requirements:** [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+**Windows security:** The executables are unsigned. SmartScreen may show a warning. Do not disable Windows security protections.
+
+### What's included
+
+- Single, double and held clicks; fixed points, click sequences and foreground-window restrictions.
+- Customizable shortcuts, profiles, history, live logs and Test Lab.
+- English and Persian interface, six themes, Liquid Glass and custom backgrounds.
+
+Press **F6** to start or stop (default) and **F8** for an emergency stop.
+
+### Optional: verify your download
+
+<details>
+<summary>Check the SHA-256 checksum in PowerShell</summary>
+
+Open PowerShell in the folder containing your downloaded ZIP. Run:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\ClickGlass-v1.6.4-Portable-Windows-x64.zip
-gh attestation verify ClickGlass-v1.6.4-Portable-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-packages.yml --source-ref refs/heads/release/v1.6.4-packages --deny-self-hosted-runners
 ```
 
-Use the Setup filename for that ZIP. The ZIPs are repackaged from the original attested release, not rebuilt executables.
+Use the Setup filename if you downloaded Setup. Compare the result with [SHA256SUMS-packages.txt](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/SHA256SUMS-packages.txt). No additional tools are required.
 
-## Original full bundle
+Both packages were generated in GitHub Actions from the original verified Windows executables. For cryptographic provenance verification, see the [advanced instructions](https://github.com/KanekiDevPro/ClickGlass#download-and-get-started). A checksum or GitHub attestation does not replace a trusted Windows signature.
 
-First stable release for Windows x64, based on the same application source as 1.6.4 RC.1. The stable Windows ZIP is built on a GitHub-hosted runner, with cryptographically verifiable build provenance and SHA-256 hashes.
+</details>
 
-- Single, double and held clicks, high-resolution scheduling, point selection, foreground-window restrictions, and F8 emergency stop.
-- English/Persian UI, six themes, Liquid Glass, custom local backgrounds, profiles, history, logs and a safe Test Lab.
-- MIT license, third-party notices and corresponding MPL sources included.
+[User guide](https://github.com/KanekiDevPro/ClickGlass#readme) · [Test report and limitations](https://github.com/KanekiDevPro/ClickGlass/blob/main/TEST-REPORT.md) · [Report an issue](https://github.com/KanekiDevPro/ClickGlass/issues) · [MIT license](https://github.com/KanekiDevPro/ClickGlass/blob/main/LICENSE)
 
-Download the Windows x64 ZIP and extract it fully. Run the portable executable or optional NSIS setup; WebView2 Runtime is required. Verify the ZIP against SHA256SUMS.txt and using GitHub CLI:
-
-```powershell
-gh attestation verify ClickGlass-v1.6.4-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-windows.yml --source-ref refs/heads/release/v1.6.4 --deny-self-hosted-runners
-```
-
-**Unsigned Windows binaries:** GitHub build provenance is not Authenticode and does not remove SmartScreen or other Windows reputation warnings. Do not disable security protections. Code-signing application is pending.
-
-Verification includes prior local/native tests, Windows Actions and hosted installer lifecycle checks. A clean Windows 10/11 client lifecycle, cross-version upgrade, physical mixed-DPI and hot-unplug tests remain unverified by independent QA; the maintainer accepted the existing tests for this release. Report reproducible issues on GitHub. The RC remains available unchanged.
-
-Default F6 starts/stops and F8 is emergency stop. Use only in permitted applications.
+The original combined ZIP and its checksum remain available for previous downloads.

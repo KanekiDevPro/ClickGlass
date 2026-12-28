@@ -1,3 +1,7 @@
+# 1.6.4 Stable
+
+- Promote the tested 1.6.4 application source with a GitHub-hosted release build, SHA-256 checksums and build provenance. Windows binaries remain unsigned; the RC is unchanged.
+
 # 1.6.4 RC
 
 - Windows high-rate scheduling now uses a private, cancellable high-resolution timer for short running waits, with automatic safe fallback. No global timer or thread-priority changes.

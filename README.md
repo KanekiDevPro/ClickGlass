@@ -1,11 +1,11 @@
 <p align="center"><img src="frontend/assets/logo.svg" width="88" alt="ClickGlass logo"></p>
 <h1 align="center">ClickGlass</h1>
 <p align="center">Every click is your call.</p>
-<p align="center"><a href="https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4-rc.1"><strong>Download for Windows</strong></a> · <a href="README.fa.md">فارسی</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4"><strong>Download for Windows</strong></a> · <a href="README.fa.md">فارسی</a> · <a href="LICENSE">MIT</a></p>
 
 ClickGlass is a local Windows utility for repetitive mouse clicks. Pick where, how often and how long it clicks; stop whenever you need to. The app supports English and Persian, with a Rust engine and a customizable interface.
 
-> **1.6.4 RC.1 is a public preview, not a stable release.** Both Windows executables are unsigned. Clean-install lifecycle and physical mixed-DPI/hot-unplug tests remain open. [Release notes](RELEASE-NOTES.md) · [Verification](TEST-REPORT.md)
+> **v1.6.4 Stable.** Windows x64 release built in GitHub Actions with verifiable build provenance and SHA-256. The executable and installer are not Authenticode-signed; Windows may show reputation warnings. [Release notes](RELEASE-NOTES.md) · [Verification](TEST-REPORT.md)
 
 ## See it in action
 
@@ -33,9 +33,15 @@ ClickGlass is a local Windows utility for repetitive mouse clicks. Pick where, h
 
 **Requirements:** Windows 10/11 x64 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-1. Download the [Windows x64 ZIP](https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4-rc.1) and extract it completely. Run the portable `ClickGlass.exe` or the optional setup executable.
-2. Compare SHA-256 checksums with those supplied in the release. Checksums verify file integrity, not the publisher's identity. Unsigned executables may show a Windows security warning; don't disable OS protections.
+1. Download the [Windows x64 ZIP](https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4) and extract it completely. Run the portable `ClickGlass.exe` or the optional setup executable.
+2. Compare the ZIP hash with SHA256SUMS.txt. To verify its GitHub build provenance, use the command below. The files are unsigned; never disable Windows security protections.
 3. Try the Test Lab first. It simulates scheduling without moving the mouse or sending clicks. Then choose a permitted target and start with a small, bounded count.
+
+Verify the downloadable ZIP with [GitHub CLI](https://cli.github.com/):
+
+```powershell
+gh attestation verify ClickGlass-v1.6.4-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-windows.yml --source-ref refs/heads/release/v1.6.4 --deny-self-hosted-runners
+```
 
 | Shortcut | Action |
 | :--- | :--- |

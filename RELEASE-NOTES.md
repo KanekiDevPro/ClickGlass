@@ -1,12 +1,19 @@
-# ClickGlass v1.6.4-rc.1
+# ClickGlass v1.6.4 Stable
 
-First public release candidate for Windows x64.
+First stable release for Windows x64, based on the same application source as 1.6.4 RC.1. The stable Windows ZIP is built on a GitHub-hosted runner, with cryptographically verifiable build provenance and SHA-256 hashes.
 
-- High-resolution cancellable scheduling: 100 CPS target achieved in local isolated and locked-window tests; actual results can vary by device.
-- Lazy point-marker window creation and cleanup; approximately 13% lower aggregate RSS in a comparable local test.
-- English/Persian UI, Liquid Glass materials, six themes, custom backgrounds, profiles, safe local event log and Test Lab.
-- Exact-lock Rust advisory checks, MIT application license and third-party license notices.
+- Single, double and held clicks, high-resolution scheduling, point selection, foreground-window restrictions, and F8 emergency stop.
+- English/Persian UI, six themes, Liquid Glass, custom local backgrounds, profiles, history, logs and a safe Test Lab.
+- MIT license, third-party notices and corresponding MPL sources included.
 
-Get the Windows x64 archive and extract it before use. It includes the portable executable, optional setup executable, notices and hashes. The files are **unsigned** and may show a Windows reputation warning. Do not disable security protections. Clean Windows 10/11 installation lifecycle, mixed physical DPI/hot-unplug and publisher signing remain unverified. This is a prerelease, not stable.
+Download the Windows x64 ZIP and extract it fully. Run the portable executable or optional NSIS setup; WebView2 Runtime is required. Verify the ZIP against SHA256SUMS.txt and using GitHub CLI:
+
+```powershell
+gh attestation verify ClickGlass-v1.6.4-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-windows.yml --source-ref refs/heads/release/v1.6.4 --deny-self-hosted-runners
+```
+
+**Unsigned Windows binaries:** GitHub build provenance is not Authenticode and does not remove SmartScreen or other Windows reputation warnings. Do not disable security protections. Code-signing application is pending.
+
+Verification includes prior local/native tests, Windows Actions and hosted installer lifecycle checks. A clean Windows 10/11 client lifecycle, cross-version upgrade, physical mixed-DPI and hot-unplug tests remain unverified by independent QA; the maintainer accepted the existing tests for this release. Report reproducible issues on GitHub. The RC remains available unchanged.
 
 Default F6 starts/stops and F8 is emergency stop. Use only in permitted applications.

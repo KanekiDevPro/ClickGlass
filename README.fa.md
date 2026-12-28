@@ -1,11 +1,11 @@
 <p align="center"><img src="frontend/assets/logo.svg" width="88" alt="نشان کلیک‌گلس"></p>
 <h1 align="center">کلیک‌گلس</h1>
 <p align="center" dir="rtl">هر کلیک، به انتخاب تو.</p>
-<p align="center"><a href="https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4-rc.1"><strong>دانلود برای ویندوز</strong></a> · <a href="README.md">English</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4"><strong>دانلود برای ویندوز</strong></a> · <a href="README.md">English</a> · <a href="LICENSE">MIT</a></p>
 
 کلیک‌گلس برای انجام کلیک‌های تکراری در ویندوز ساخته شده است. محل، سرعت و مدت اجرا را خودت تعیین می‌کنی و هر زمان بخواهی می‌توانی آن را متوقف کنی. برنامه رابط فارسی و انگلیسی دارد و موتور آن با Rust نوشته شده است.
 
-> **نسخهٔ ۱.۶.۴ RC.1 پیش‌انتشار عمومی است، نه نسخهٔ پایدار.** فایل اجرایی و نصاب امضای دیجیتال ندارند. آزمون کامل نصب روی ویندوز تمیز و نمایشگرهای واقعی با DPI متفاوت یا قطع و وصل نمایشگر هنوز انجام نشده است. [تغییرات](RELEASE-NOTES.md) · [گزارش آزمون](TEST-REPORT.md)
+> **نسخهٔ پایدار ۱.۶.۴.** بستهٔ ویندوز در GitHub Actions ساخته می‌شود و اثبات منشأ و هش SHA-256 دارد. فایل اجرایی و نصب‌کننده هنوز امضای دیجیتال مورد اعتماد ویندوز ندارند؛ ممکن است هشدار امنیتی نمایش داده شود. [یادداشت انتشار](RELEASE-NOTES.md) · [گزارش تست](TEST-REPORT.md)
 
 ## برنامه در حال اجرا
 
@@ -33,11 +33,17 @@
 
 **پیش‌نیاز:** ویندوز ۱۰ یا ۱۱ نسخهٔ x64 و [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-۱. [فایل ZIP ویندوز x64](https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4-rc.1) را دانلود و کامل استخراج کن. فایل `ClickGlass.exe` قابل اجراست؛ فایل نصاب هم در بسته قرار دارد.
+۱. [فایل ZIP ویندوز x64](https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4) را دانلود و کامل استخراج کن. فایل `ClickGlass.exe` قابل اجراست؛ فایل نصاب هم در بسته قرار دارد.
 
-۲. مقدار SHA-256 را با هش همراه انتشار مقایسه کن. هش سالم بودن فایل را نسبت به نسخهٔ مرجع بررسی می‌کند، نه هویت ناشر را. فایل بدون امضا ممکن است با هشدار امنیتی ویندوز روبه‌رو شود؛ حفاظت ویندوز را غیرفعال نکن.
+۲. هش ZIP را با SHA256SUMS.txt مقایسه کن. برای بررسی منشأ ساخت از دستور زیر استفاده کن. فایل‌ها هنوز امضای معتبر ویندوز ندارند؛ محافظت امنیتی ویندوز را غیرفعال نکن.
 
 ۳. اول آزمایشگاه را امتحان کن؛ زمان‌بندی اجرا را بدون حرکت ماوس یا کلیک واقعی شبیه‌سازی می‌کند. سپس برای آزمایش واقعی، یک هدف مجاز و تعداد کمی کلیک انتخاب کن.
+
+برای بررسی منشأ فایل ZIP با [GitHub CLI](https://cli.github.com/) این دستور را اجرا کن:
+
+```powershell
+gh attestation verify ClickGlass-v1.6.4-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-windows.yml --source-ref refs/heads/release/v1.6.4 --deny-self-hosted-runners
+```
 
 | میانبر | کارکرد |
 | :--- | :--- |

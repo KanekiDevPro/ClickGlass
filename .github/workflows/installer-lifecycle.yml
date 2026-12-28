@@ -1,0 +1,67 @@
+name: Published installer smoke
+on:
+  push:
+    branches: ['qa/installer-lifecycle']
+    paths: ['.github/workflows/installer-lifecycle.yml']
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Verify exact release; install, launch, reinstall, uninstall
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_OS -ne 'Windows') { throw 'Disposable Windows runner required' }
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption,Version,BuildNumber | Format-List
+          $root = Join-Path $env:RUNNER_TEMP 'clickglass-rc-lifecycle'
+          if (Test-Path -LiteralPath $root) { throw 'Expected fresh runner test directory' }
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $zip = Join-Path $root 'release.zip'
+          Invoke-WebRequest -UseBasicParsing 'https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4-rc.1/ClickGlass-v1.6.4-rc.1-Windows-x64.zip' -OutFile $zip
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne 'F0B85542E8648AC25F2F1D1C6A528EDA792F34DA8CA23444650621D7187DF72B') { throw 'Release archive hash mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $root 'release')
+          $setup = Join-Path $root 'release\ClickGlass-Setup.exe'
+          $target = Join-Path $root 'installed'
+          $exe = Join-Path $target 'clickglass.exe'
+          $uninstall = Join-Path $target 'uninstall.exe'
+          $expected = '1B068B1E4C30BD4EBA0EA8A5B03ED908E9EFADB774845A6530CE303BEF403CC8'
+          if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash -ne '2718110963DD5B99F1130E3C8DB3918D8C1DA49E76287AB5FFC26EEBCFDF538E') { throw 'Installer hash mismatch' }
+          function Install-Release {
+            $proc = Start-Process -FilePath $setup -ArgumentList @('/S', "/D=$target") -Wait -PassThru -WindowStyle Hidden
+            if ($proc.ExitCode -ne 0) { throw "Installer exit code $($proc.ExitCode)" }
+            if (-not (Test-Path -LiteralPath $exe) -or -not (Test-Path -LiteralPath $uninstall)) { throw 'Installed executable or uninstaller is missing' }
+            if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $expected) { throw 'Installed binary hash mismatch' }
+          }
+          function Test-Launch {
+            $app = Start-Process -FilePath $exe -PassThru -WindowStyle Hidden
+            try {
+              Start-Sleep -Seconds 12
+              $app.Refresh()
+              if ($app.HasExited) { throw "ClickGlass exited before the startup check: $($app.ExitCode)" }
+              Write-Host "ClickGlass remained alive for 12 seconds; process ID $($app.Id). No input injection was requested."
+            } finally {
+              if (-not $app.HasExited) {
+                [void]$app.CloseMainWindow()
+                if (-not $app.WaitForExit(5000)) { Stop-Process -Id $app.Id -Force -ErrorAction Stop; $app.WaitForExit() }
+              }
+            }
+          }
+          Install-Release
+          Write-Host 'PASS: clean install, exact executable bytes'
+          Test-Launch
+          Install-Release
+          Write-Host 'PASS: same-version reinstall, exact executable bytes'
+          Test-Launch
+          $proc = Start-Process -FilePath $uninstall -ArgumentList '/S' -Wait -PassThru -WindowStyle Hidden
+          if ($proc.ExitCode -ne 0) { throw "Uninstaller exit code $($proc.ExitCode)" }
+          for ($i = 0; $i -lt 20 -and (Test-Path -LiteralPath $exe); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path -LiteralPath $exe) { throw 'Executable remains after uninstall' }
+          Write-Host 'PASS: uninstall removed executable'
+          Write-Host 'Scope: Windows Server hosted VM, not Windows 10/11 client; same-version reinstall, not cross-version upgrade; launch process smoke, not interactive UI.'

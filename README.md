@@ -1,34 +1,54 @@
 <p align="center"><img src="frontend/assets/logo.svg" width="88" alt="ClickGlass logo"></p>
 <h1 align="center">ClickGlass</h1>
-<p align="center">Every click is your call. Local, bilingual click control for Windows.</p>
-<p align="center"><a href="README.fa.md">فارسی</a> · <a href="RELEASE-NOTES.md">Release notes</a> · <a href="TEST-REPORT.md">Testing</a> · <a href="LICENSE">MIT</a></p>
+<p align="center">Every click is your call.</p>
+<p align="center"><a href="https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4-rc.1"><strong>Download for Windows</strong></a> · <a href="README.fa.md">فارسی</a> · <a href="LICENSE">MIT</a></p>
 
-> **1.6.4 release candidate.** This is a public preview, not a stable release. The executable and installer are unsigned. Clean Windows install/upgrade/uninstall and mixed physical DPI/hot-unplug testing are not yet complete.
+ClickGlass is a local Windows utility for repetitive mouse clicks. Pick where, how often and how long it clicks; stop whenever you need to. The app supports English and Persian, with a Rust engine and a customizable interface.
 
-![English workspace (sample settings)](docs/screenshots/workspace-en.png)
+> **1.6.4 RC.1 is a public preview, not a stable release.** Both Windows executables are unsigned. Clean-install lifecycle and physical mixed-DPI/hot-unplug tests remain open. [Release notes](RELEASE-NOTES.md) · [Verification](TEST-REPORT.md)
+
+## See it in action
+
+[![ClickGlass English interface — animated preview](docs/media/intro-en.gif)](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4-rc.1/ClickGlass-Intro-en.mp4)
+
+[Watch the full introduction (MP4)](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4-rc.1/ClickGlass-Intro-en.mp4)
 
 ## Features
-- Single, double or held clicks; left/right/middle mouse button; target CPS or exact interval.
-- Follow pointer, fixed point or ordered points; optional foreground-window lock.
-- Count, duration or continuous mode (one-hour limit); countdown, pause/resume, editable start hotkey and fixed F8 emergency stop.
-- Profiles, history, event log, local backup/restore, first-run guided tour and input-free Test Lab.
-- Persian RTL and English, two bundled OFL fonts, six themes, 90–120% scale, custom local background photos, optional motion and always-on-top.
-- Rust engine and Tauri 2 / WebView2. No telemetry or cloud photo upload. No administrator access required for normal use.
 
-![Persian theme settings](docs/screenshots/themes-fa.png)
+- Single, double and held clicks with the left, right or middle mouse button. Set a target CPS or interval.
+- Follow the pointer, choose a fixed location or arrange multiple points. Optionally restrict input to a selected foreground window.
+- Run for a set count or duration, or continuously for up to one hour. Set a countdown, pause or resume, and stop using F8.
+- Ready-made and saved profiles, local backup and restore, session history, live event log and a guided tour.
+- Six themes, Clear and Tinted Liquid Glass, custom local backgrounds, bundled Estedad and Vazirmatn fonts, and 90–120% interface scaling.
 
-## Download and use
-1. Download the Windows x64 ZIP from the repository's Releases tab; extract the complete archive.
-2. Use the portable EXE or NSIS Setup. Windows 10/11 x64 needs the [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
-3. Verify the supplied SHA-256 checksums. They establish file integrity against the reference, not publisher identity. Unsigned executables can trigger Windows reputation warnings; do not disable OS protections.
-4. Open Test Lab to try scheduling without real input. Use small bounded counts in a permitted target when testing actual clicks. Default F6 starts/stops, F7 captures when requested, and F8 stops.
+## Screenshots
 
-![Persian background choices](docs/screenshots/background-fa.png)
+![ClickGlass workspace in English](docs/screenshots/workspace-en.png)
 
-CPS is a target, not a guarantee on every device. Use only where permitted. The foreground lock, F8 and watchdog provide safeguards, not an absolute OS sandbox. The tool does not bypass anti-cheat, elevated applications or other restrictions.
+| Themes | Backgrounds |
+| :--- | :--- |
+| [![English theme settings](docs/screenshots/themes-en.png)](docs/screenshots/themes-en.png) | [![English background settings](docs/screenshots/background-en.png)](docs/screenshots/background-en.png) |
+
+## Download and get started
+
+**Requirements:** Windows 10/11 x64 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+1. Download the [Windows x64 ZIP](https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4-rc.1) and extract it completely. Run the portable `ClickGlass.exe` or the optional setup executable.
+2. Compare SHA-256 checksums with those supplied in the release. Checksums verify file integrity, not the publisher's identity. Unsigned executables may show a Windows security warning; don't disable OS protections.
+3. Try the Test Lab first. It simulates scheduling without moving the mouse or sending clicks. Then choose a permitted target and start with a small, bounded count.
+
+| Shortcut | Action |
+| :--- | :--- |
+| F6 (default; customizable) | Start / stop |
+| F7 | Capture a requested point |
+| F8 | Emergency stop |
+
+The app stores settings, profiles, photos and logs on the device; no telemetry or cloud photo upload. Normal operation does not require administrator access. Actual click rate varies by device. Use ClickGlass only where automation is allowed. Foreground lock, the watchdog and F8 are safeguards, not an absolute OS sandbox.
 
 ## Build from source
-Windows x64, Rust stable 1.94+, MSVC build tools, Node.js and WebView2.
+
+Install Rust stable 1.94 or newer, MSVC Build Tools, Node.js and WebView2 on Windows x64.
+
 ```powershell
 npm ci
 npm test
@@ -36,6 +56,9 @@ cargo test --manifest-path engine/Cargo.toml --features serde --locked
 cargo build --release --locked --manifest-path src-tauri/Cargo.toml
 npm run tauri build -- --bundles nsis
 ```
-See [security policy](SECURITY.md), [test report](TEST-REPORT.md), [release checklist](RELEASE-CHECKLIST.md) and [third-party notices](THIRD-PARTY-NOTICES.md). CI configuration is included; do not infer a successful hosted CI run from local test results.
 
-Released application code: MIT. Third-party components and fonts remain under their respective licenses.
+## Project
+
+[Release notes](RELEASE-NOTES.md) · [Test report](TEST-REPORT.md) · [Release checklist](RELEASE-CHECKLIST.md) · [Report a bug](https://github.com/KanekiDevPro/ClickGlass/issues) · [Security policy](SECURITY.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+
+ClickGlass source code is available under the [MIT license](LICENSE). Bundled fonts and third-party components retain their own licenses.

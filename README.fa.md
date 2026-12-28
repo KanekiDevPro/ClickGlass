@@ -57,7 +57,7 @@ gh attestation verify ClickGlass-v1.6.4-Portable-Windows-x64.zip -R KanekiDevPro
 
 </details>
 
-[بستهٔ کامل قدیمی](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Windows-x64.zip) و [هش آن](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/SHA256SUMS.txt) بدون تغییر در دسترس‌اند.
+[بستهٔ کامل قدیمی](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4-full-archive/ClickGlass-v1.6.4-Windows-x64.zip) و [هش آن](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4-full-archive/SHA256SUMS.txt) بدون تغییر در دسترس‌اند.
 
 
 | میانبر | کارکرد |

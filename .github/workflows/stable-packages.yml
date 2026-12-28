@@ -21,7 +21,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release download v1.6.4 -R KanekiDevPro/ClickGlass -D input -p ClickGlass-v1.6.4-Windows-x64.zip -p SHA256SUMS.txt
+          gh release download v1.6.4-full-archive -R KanekiDevPro/ClickGlass -D input -p ClickGlass-v1.6.4-Windows-x64.zip -p SHA256SUMS.txt
           (cd input && sha256sum --check SHA256SUMS.txt)
           echo 'c500f4bd45a3b789485b7549ae233026e56bb42dca8162f26b6bc6fefccd887b  input/ClickGlass-v1.6.4-Windows-x64.zip' | sha256sum --check
           gh attestation verify input/ClickGlass-v1.6.4-Windows-x64.zip -R KanekiDevPro/ClickGlass --signer-workflow KanekiDevPro/ClickGlass/.github/workflows/stable-windows.yml --source-ref refs/heads/release/v1.6.4 --source-digest bdadad265a369e78fb01f794fd701ea85ab93fbd --deny-self-hosted-runners

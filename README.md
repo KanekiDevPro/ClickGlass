@@ -55,7 +55,7 @@ For Setup, change the ZIP filename.
 
 </details>
 
-The [original full bundle](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/ClickGlass-v1.6.4-Windows-x64.zip) and [its checksum](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4/SHA256SUMS.txt) remain available unchanged.
+The [original full bundle](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4-full-archive/ClickGlass-v1.6.4-Windows-x64.zip) and [its checksum](https://github.com/KanekiDevPro/ClickGlass/releases/download/v1.6.4-full-archive/SHA256SUMS.txt) remain available unchanged.
 
 
 | Shortcut | Action |

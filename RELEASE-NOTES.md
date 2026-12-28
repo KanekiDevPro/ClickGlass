@@ -46,4 +46,4 @@ Both packages were generated in GitHub Actions from the original verified Window
 
 [User guide](https://github.com/KanekiDevPro/ClickGlass#readme) · [Test report and limitations](https://github.com/KanekiDevPro/ClickGlass/blob/main/TEST-REPORT.md) · [Report an issue](https://github.com/KanekiDevPro/ClickGlass/issues) · [MIT license](https://github.com/KanekiDevPro/ClickGlass/blob/main/LICENSE)
 
-The original combined ZIP and its checksum remain available for previous downloads.
+[Historical full-bundle archive](https://github.com/KanekiDevPro/ClickGlass/releases/tag/v1.6.4-full-archive) (same original files and checksums).

@@ -1,0 +1,8 @@
+[package]
+name = "clickglass-engine"
+version = "1.1.0"
+edition = "2021"
+[features]
+serde = ["dep:serde"]
+[dependencies]
+serde = {version = "1", features = ["derive"], optional = true}

@@ -1,0 +1,151 @@
+/* ClickGlass 1.6.2: optical depth and responsive, bounded feedback.
+   Material remains theme-owned. No transforms on layout, scrollers, pickers, or
+   hit targets; the only new spatial movement is inside the decorative theme thumbnail. */
+:root {
+  --cg162-ease: cubic-bezier(.2,.75,.25,1);
+  --cg162-rim: color-mix(in srgb, #fff 19%, var(--line));
+  --cg162-recess-edge: #0003;
+  --cg162-panel-shadow: #0206154d;
+  --cg162-control-shadow: #03071133;
+}
+:root[data-theme=liquid][data-material=clear] {
+  --cg162-rim: #e5f6ff65;
+  --cg162-panel-shadow: #1022422b;
+  --cg162-control-shadow: #06162c38;
+}
+:root[data-theme=liquid][data-material=tinted] {
+  --cg162-rim: #c7ddff40;
+  --cg162-panel-shadow: #06112259;
+  --cg162-control-shadow: #050f203b;
+}
+:root[data-theme=arctic] {
+  --cg162-rim: #ffffffcc;
+  --cg162-recess-edge: #536c961a;
+  --cg162-panel-shadow: #25446826;
+  --cg162-control-shadow: #315b8121;
+}
+:root[data-theme=oled] {
+  --cg162-rim: #ffffff23;
+  --cg162-panel-shadow: #0004;
+  --cg162-control-shadow: #0007;
+}
+
+/* A laminated panel: a thin light-catching upper edge, a darker return edge,
+   and a small grounded shadow. Palette and blur stay in the original theme. */
+.app .page .glass {
+  box-shadow:
+    inset 0 1px 0 var(--cg162-rim),
+    inset 0 -2px 0 var(--cg162-recess-edge),
+    0 2px 5px var(--cg162-control-shadow),
+    0 12px 24px -14px var(--cg162-panel-shadow);
+}
+.app > .nav {
+  box-shadow: inset 0 1px 0 var(--cg162-rim), inset 0 -1px 0 var(--cg162-recess-edge);
+}
+.app > .command-bar {
+  box-shadow: inset 0 1px 0 var(--cg162-rim), 0 -5px 20px -10px var(--cg162-panel-shadow);
+}
+.nav-lens {
+  box-shadow:
+    inset 0 1px 1px var(--cg162-rim),
+    inset 0 -1px 0 var(--cg162-recess-edge),
+    0 3px 8px var(--cg162-control-shadow);
+}
+
+/* Controls are allowed to look recessed; segmented selected values then sit
+   naturally above the tray. This is paint only, never a changed box metric. */
+.app .valuebox,
+.app .seg,
+.app .metrics div,
+.app .location-box {
+  box-shadow: inset 0 1px 3px var(--cg162-recess-edge), inset 0 -1px 0 var(--cg162-rim);
+}
+.app .seg input:checked + span {
+  box-shadow: inset 0 1px 0 var(--cg162-rim), 0 2px 4px var(--cg162-control-shadow);
+}
+
+/* The live meter is the one material focal point: set into a machined circular
+   bezel rather than floating on the card. All existing real telemetry remains. */
+.meter::before {
+  content: "";
+  position: absolute;
+  inset: 5.5%;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 42% 20%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 56%),
+    radial-gradient(circle, var(--glass) 58%, var(--input) 72%);
+  box-shadow:
+    inset 0 2px 6px var(--cg162-recess-edge),
+    inset 0 -1px 0 var(--cg162-rim),
+    0 3px 12px -5px var(--cg162-panel-shadow);
+}
+.meter svg { position: relative; z-index: 1; }
+.meter-content { z-index: 2; }
+.meter .ring-track { stroke: color-mix(in srgb, var(--fg) 19%, var(--input)); }
+
+/* The existing native selection popup must stay native and correctly anchored.
+   Feedback here is the shallow raised edge of a physical key, not a hover jump. */
+.app :is(.primary,.secondary,.stop,.step-value,.preset-card,.material-choice) {
+  box-shadow: inset 0 1px 0 var(--cg162-rim), 0 2px 4px var(--cg162-control-shadow);
+  transition: border-color 150ms var(--cg162-ease), background-color 150ms var(--cg162-ease), box-shadow 150ms var(--cg162-ease);
+}
+.app .primary {
+  box-shadow: inset 0 1px 0 #ffffff70, inset 0 -2px 0 #08102517, 0 2px 5px var(--cg162-control-shadow);
+}
+.app .primary:enabled:hover,
+.app .theme-choice:hover,
+.app .nav-item:active { transform: none; }
+.app :is(.primary,.secondary,.stop,.step-value,.preset-card,.material-choice):enabled:hover {
+  box-shadow: inset 0 1px 0 var(--cg162-rim), 0 3px 6px var(--cg162-control-shadow);
+}
+.app :is(.primary,.secondary,.stop,.step-value,.preset-card,.material-choice):enabled:active {
+  box-shadow: inset 0 2px 5px var(--cg162-recess-edge), inset 0 -1px 0 var(--cg162-rim);
+  transition-duration: 75ms;
+}
+.app :is(.primary,.secondary,.stop,.step-value,.preset-card,.material-choice):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* On navigation the lens already travels spatially. The pane simply resolves
+   into focus behind it. Opacity alone preserves control and scroll geometry. */
+@keyframes cg162-panel-arrive {
+  from { opacity: .87; }
+  to { opacity: 1; }
+}
+[data-motion=true] .page:not([hidden]) > .glass,
+[data-motion=true] .page:not([hidden]) > .deck > .glass {
+  animation: cg162-panel-arrive 220ms var(--cg162-ease);
+}
+
+/* The theme thumbnail illustrates a lifted material. The card itself and its
+   pointer target never move. No hover-only information or continuous movement. */
+.app .theme-choice {
+  transition: border-color 160ms var(--cg162-ease), box-shadow 160ms var(--cg162-ease), background-color 160ms var(--cg162-ease);
+}
+.app .theme-choice.selected {
+  box-shadow: inset 0 1px 0 var(--cg162-rim), 0 0 0 1px var(--accent), 0 4px 10px var(--cg162-control-shadow);
+}
+.app .theme-choice .swatch {
+  transition: transform 190ms var(--cg162-ease);
+  transform-origin: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-motion=true] .app .theme-choice:hover .swatch {
+    transform: perspective(480px) rotateX(3deg) scale(.985);
+  }
+}
+[data-motion=false] .app .theme-choice .swatch { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion=true] .app .theme-choice:hover .swatch { transform: none; }
+}
+@media (forced-colors: active) {
+  .meter::before { display: none; }
+  .app .page .glass, .app > .nav, .nav-lens, .app > .command-bar,
+  .app :is(.valuebox,.seg,.primary,.secondary,.stop,.step-value,.theme-choice,.preset-card) {
+    box-shadow: none !important;
+  }
+}
+

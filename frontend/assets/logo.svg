@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#334b68"/>
+      <stop offset=".55" stop-color="#192a40"/>
+      <stop offset="1" stop-color="#111d2e"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#c1d8ee" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#7086aa" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#bcecff"/>
+      <stop offset=".48" stop-color="#8ac8e9"/>
+      <stop offset="1" stop-color="#a9a8ef"/>
+    </linearGradient>
+    <linearGradient id="cursor" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d4e8f7"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="118" height="118" rx="29" fill="url(#surface)" stroke="url(#rim)" stroke-width="2"/>
+  <path d="M83 38C76 30 67 27 57 27 38 27 23 42 23 62c0 18 12 32 28 34"
+        fill="none" stroke="#0b1423" stroke-opacity=".55" stroke-width="16" stroke-linecap="round" transform="translate(0 2)"/>
+  <path d="M83 38C76 30 67 27 57 27 38 27 23 42 23 62c0 18 12 32 28 34"
+        fill="none" stroke="url(#glass)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M61 51 101 79 83 83 92 99 80 105 71 89 60 102Z"
+        transform="translate(2 -1)" stroke="#142237" stroke-width="3" stroke-linejoin="round" fill="url(#cursor)"/>
+</svg>
+

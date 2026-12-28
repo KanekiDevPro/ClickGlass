@@ -1,0 +1,24 @@
+name: Feature request / پیشنهاد قابلیت
+description: Suggest an improvement for permitted desktop use
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What task is hard today? / چه کاری سخت است؟
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed change / پیشنهاد
+      description: Include the expected workflow and accessibility or usability need.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This proposal does not request bypassing protections or hiding automation.
+          required: true

@@ -1,0 +1,37 @@
+name: Bug report / گزارش باگ
+description: Report a reproducible ClickGlass problem
+title: "[Bug]: "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: ClickGlass version / نسخه
+      placeholder: 1.6.3
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Windows version, architecture, UI scale and theme
+      placeholder: Windows 11 x64, 120%, Liquid Glass
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / مراحل بازتولید
+      description: Use a permitted disposable test target. Include expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Optional redacted diagnostics or screenshot
+      description: Remove personal data, private paths, profile exports, window titles, credentials, and monitor coordinates.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy and safety
+      options:
+        - label: This report contains no private information or exploit details. Security issues should be reported privately.
+          required: true

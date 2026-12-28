@@ -1,0 +1,1 @@
+Microsoft.Web.WebView2 SDK 1.0.3800.47 from https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47. The packaged Windows x64 static loader was verified byte-identical to the SDK archive. Runtime itself is not bundled.

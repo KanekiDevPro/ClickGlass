@@ -1,0 +1,22 @@
+[package]
+name = "clickglass"
+version = "1.6.4"
+description = "Local Windows desktop click utility"
+edition = "2021"
+rust-version = "1.94"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+serde_json = "1"
+serde = {version = "1", features = ["derive"] }
+clickglass-engine = {path = "../engine",features = ["serde"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

@@ -1,0 +1,46 @@
+name: Windows verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # verified official v6 tag
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --audit-level=moderate
+      - run: python -B tests/test_rust_advisory_audit.py
+      - run: python -B tests/rust_advisory_audit.py engine/Cargo.lock src-tauri/Cargo.lock
+      - run: cargo +stable test --locked --manifest-path engine/Cargo.toml --features serde
+      - run: cargo +stable check --locked --manifest-path src-tauri/Cargo.toml
+      - run: python -m pip install playwright pillow
+      - run: python -m playwright install chromium
+      - run: python tests/ui_smoke.py
+      - run: python tests/layout_smoke.py
+      - run: python tests/font_layout_smoke.py
+      - run: python tests/selector_smoke.py
+      - run: python tests/release14_ui.py
+      - run: python tests/tour_smoke.py
+      - run: python tests/shell_scroll_audit.py
+      - run: python tests/scrollbar_smoke.py
+      - run: python tests/safety15_ui.py
+      - run: python tests/scale15_ui.py
+      - run: python tests/features15_ui.py
+      - run: python tests/background16_ui.py
+      - run: python tests/visual16_regression.py
+      - run: python tests/features16_ui.py
+      - run: python tests/polish161_ui.py
+      - run: python tests/picker161_matrix.py
+      - run: python tests/select162_pixels.py
+      - run: python tests/select162_modals.py
+      - run: python tests/backdrops162_ui.py
+      - run: python tests/depth162_ui.py
+      - run: python tests/controls163_ui.py
+      - run: python tests/visual161_matrix.py
+      - run: cargo +stable test --release --locked --manifest-path src-tauri/Cargo.toml --bin clickglass
+      - run: cargo +stable build --release --locked --manifest-path src-tauri/Cargo.toml

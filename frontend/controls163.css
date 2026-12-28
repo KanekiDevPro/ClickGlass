@@ -1,0 +1,54 @@
+/* Shared inspector proportions: the fixed-point and local-photo cards use
+   the same inset, heading rhythm and ordinary button geometry. */
+.workspace .location-config,
+.background-file {
+  padding: 12px;
+  border-radius: 16px;
+  min-width: 0;
+}
+.workspace .location-config .location-box-head,
+.background-photo-head {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  justify-items: start;
+  align-items: start;
+  gap: 4px;
+  line-height: 1.45;
+}
+.workspace .location-config .location-box-head { margin-block-end: 8px; }
+.location-config .location-box-head strong,
+.background-photo-head h3 { font-size: .92rem; }
+.location-config .location-status,
+.background-photo-head #backgroundStatus {
+  font-size: .79rem;
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.location-config .location-pick-main .primary { min-height: var(--control-h); }
+.location-config .location-pick-main .hint { font-size: .79rem; }
+.workspace .location-config .advanced-coords { margin-block-start: 8px; padding-block-start: 4px; }
+.location-config .advanced-coords summary { min-height: 32px; padding-block: 7px; overflow-wrap: anywhere; }
+.background-file { gap: 8px; }
+.background-photo-source { gap: 8px; }
+.background-file .button-row {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  gap: 8px;
+}
+.background-file .button-row button {
+  width: 100%;
+  min-height: var(--control-h);
+  font-size: .92rem;
+  line-height: 1.24;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: .62rem .5rem;
+}
+#useBackgroundPhoto { grid-column: 1/-1; }
+/* When a photo is active, reserve space for its actual controls at 120%.
+   The six choices still show their distinct artwork. */
+@container (min-width:560px) {
+  #backgroundPane:has(.background-adjust:not([hidden])) .backdrop-art { height: 40px; }
+}

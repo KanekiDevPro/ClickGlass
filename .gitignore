@@ -1,0 +1,38 @@
+# Generated build output, test evidence, and local caches
+target/
+node_modules/
+/qa/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.exe
+*.msi
+*.pdb
+/dist/
+/release/
+
+# Computer-specific editor and configuration files
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+*.user
+*.suo
+*.tmp
+config.local.*
+settings.local.*
+credentials.json
+credentials/
+secrets.json
+secrets/
+*.pfx
+*.p12
+*.pem
+*.key
+*.kdbx
+
+# Curated, reviewed documentation belongs in docs/ (not raw qa/)

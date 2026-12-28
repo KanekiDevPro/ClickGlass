@@ -1,0 +1,61 @@
+/* Shared backdrop artwork: the selectable tile, option chip and app layer use
+   exactly the same image. Distinction is in geometry, not a hue shift. */
+:root{
+ --art-mist: radial-gradient(ellipse 66% 46% at 22% 15%,#a9c3cb 0%,#869ba8 41%,transparent 75%), radial-gradient(ellipse 82% 58% at 90% 75%,#aaa6ad 0%,#77848c 45%,transparent 76%),linear-gradient(155deg,#455961,#394a55 75%);
+ --art-ocean: repeating-radial-gradient(ellipse 80% 140% at 8% -32%,#82bec02b 0%,#82bec02b 1.2%,transparent 1.7%,transparent 12%),radial-gradient(ellipse 100% 150% at 6% -20%,#3e8586 0%,#285760 45%,#142f3c 100%);
+ --art-dusk: linear-gradient(165deg,transparent 0 74%,#222438 74.4%),linear-gradient(177deg,transparent 0 65%,#493a56 65.4%),linear-gradient(188deg,transparent 0 53%,#725166 53.4%),radial-gradient(ellipse at 70% 65%,#c7977e 0%,#98677b 36%,#353951 85%);
+ --art-graphite: repeating-linear-gradient(125deg,#ffffff0e 0% .28%,#00000012 .4% .7%,transparent .8% 3.8%),linear-gradient(145deg,#30343a 0%,#141619 54%,#3c4247 100%);
+ --art-plain: var(--bg);
+}
+:is(.backdrop-art,.personal-backdrop)[data-mode=mist],#backgroundChoice option[value=mist]::before{background:var(--art-mist)}
+:is(.backdrop-art,.personal-backdrop)[data-mode=ocean],#backgroundChoice option[value=ocean]::before{background:var(--art-ocean)}
+:is(.backdrop-art,.personal-backdrop)[data-mode=dusk],#backgroundChoice option[value=dusk]::before{background:var(--art-dusk)}
+:is(.backdrop-art,.personal-backdrop)[data-mode=graphite],#backgroundChoice option[value=graphite]::before{background:var(--art-graphite)}
+:is(.backdrop-art,.personal-backdrop)[data-mode=plain],#backgroundChoice option[value=plain]::before{background:var(--art-plain)}
+.personal-backdrop:not([data-mode=image]){inset:0;background-size:cover!important;filter:none}
+.personal-backdrop:not([data-mode=image])::after,.backdrop-art::after{content:"";position:absolute;inset:0;pointer-events:none}
+[data-theme=arctic] :is(.personal-backdrop:not([data-mode=image]),.backdrop-art:not([data-mode=theme]))::after{background:#edf4fa70}
+[data-theme=oled] :is(.personal-backdrop:not([data-mode=image]),.backdrop-art:not([data-mode=theme]))::after{background:#0003}
+#backgroundPane{container-type:inline-size}
+.backdrop-picker{margin-block:8px 10px}
+.backdrop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:0 12px}
+.backdrop-choice{display:grid;gap:6px;padding:6px;min-width:0;min-height:0;text-align:start;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--input);color:var(--fg)}
+.backdrop-choice:hover{border-color:var(--mute)}
+.backdrop-choice.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--selected)}
+.backdrop-art{display:block;position:relative;overflow:hidden;border-radius:calc(var(--control-radius) - 4px);height:clamp(48px,6vh,64px);width:100%;border:1px solid #aeb6c65c}
+.backdrop-theme{background:var(--bg);isolation:isolate}
+.backdrop-theme .ambient{position:absolute;inset:0;z-index:0}
+.backdrop-check{position:absolute;inset-block-start:4px;inset-inline-end:4px;z-index:2;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--shell);color:var(--accent2);font-size:.8rem;line-height:1;visibility:hidden}
+.backdrop-choice.selected .backdrop-check{visibility:visible}
+.backdrop-caption{display:grid;gap:2px;padding-inline:2px;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.backdrop-caption strong{font-size:.84rem;font-weight:650}
+.backdrop-caption small{font-size:.72rem;color:var(--mute)}
+.background-file{padding:10px;gap:8px}
+.background-photo-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 8px}
+.background-photo-head h3{margin:0;font-size:.92rem}
+.background-photo-head #backgroundStatus{font-size:.74rem}
+.background-file .button-row{display:flex;align-items:center;gap:6px}
+.background-file .button-row button{flex:1 1 auto;font-size:.78rem;min-width:0;padding-inline:8px}
+#backgroundPreview{height:88px;position:relative;isolation:isolate;background-color:var(--bg);background-repeat:no-repeat}
+#backgroundPreview::after{content:"";position:absolute;inset:0;pointer-events:none;background:color-mix(in srgb,var(--shell) var(--photo-dim,55%),transparent);backdrop-filter:blur(calc(var(--photo-blur,0px) * .25))}
+.background-adjust{border-block-start:1px solid var(--line);padding-block-start:8px;margin-block-start:2px}
+@container(max-width:365px){
+ .backdrop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .backdrop-picker label{grid-template-columns:1fr}
+}
+@media(forced-colors:active){.backdrop-choice.selected{outline:2px solid Highlight;outline-offset:-2px}}
+
+
+.background-photo-source{display:grid;gap:6px;min-width:0}
+@container(min-width:560px){
+ .background-file:has(.background-adjust:not([hidden])){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+ .background-photo-head{grid-column:1/-1}
+ .background-file .background-adjust{grid-column:2;grid-row:2;border-block-start:0;border-inline-start:1px solid var(--line);padding-block-start:0;padding-inline-start:8px;margin:0;align-content:start}
+ .background-adjust label{grid-template-columns:minmax(0,1fr) 48px}
+ .background-adjust label>span{grid-column:1/-1}
+ .background-adjust label:first-child select{grid-column:1/-1}
+ .background-adjust input{grid-column:1}
+ .background-adjust output{grid-column:2}
+ #backgroundPreview{height:62px}
+}
+@container(min-width:560px){.backdrop-art{height:54px}}

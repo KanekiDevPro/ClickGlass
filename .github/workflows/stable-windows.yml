@@ -29,7 +29,8 @@ jobs:
         run: |
           npm test
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm run tauri build -- --ci --bundles nsis --no-sign -- --locked
+          # Single NSIS bundle, no updater: preserve identical portable and installed bytes.
+          npm run tauri build -- --ci --bundles nsis --no-sign --no-binary-patching -- --locked
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           git diff --exit-code -- package-lock.json src-tauri/Cargo.lock engine/Cargo.lock
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
